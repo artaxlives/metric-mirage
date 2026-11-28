@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metric Mirage — One question. Five answers.</title>
+<style>
+:root{color-scheme:light;--ink:#172b32;--muted:#566970;--line:#d7e1e3;--teal:#09685e}*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:#fff;border-bottom:1px solid var(--line);padding:19px 5%;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:800;letter-spacing:-.6px;font-size:21px}.brand b{color:var(--teal)}.tag{font-size:13px;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase}main{max-width:1460px;margin:auto;padding:42px 5%}h1{font-size:clamp(32px,4vw,52px);line-height:1.1;letter-spacing:-2px;margin:10px 0 17px}h1 em{font-style:normal;color:var(--teal)}.intro{max-width:790px;color:var(--muted);margin:0 0 27px;font-size:18px}.eyebrow{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--teal);font-weight:700}.query-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}label{display:block;font-size:14px;font-weight:650;margin-bottom:8px}.input-line{display:flex;gap:10px}input{flex:1;min-width:0;font:inherit;padding:14px 16px;border:1px solid #a7b9bc;border-radius:6px;color:var(--ink);background:#fafcfc}button{font:inherit;cursor:pointer;border-radius:6px}#ask-btn{background:var(--teal);color:white;border:0;padding:12px 24px;font-weight:650}button:hover{filter:brightness(.94)}button:focus-visible,input:focus-visible{outline:3px solid #e5ad36;outline-offset:3px}.samples{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:15px;font-size:14px;color:var(--muted)}.sample-chip{border:1px solid var(--line);background:#fff;color:var(--ink);padding:5px 13px;font-size:14px}.sample-chip[aria-pressed=true]{background:#e0f0ec;border-color:#71a99e;color:#07564d}.honesty{font-size:13px;color:var(--muted);margin:14px 0 0}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:29px 0 13px}h2{font-size:21px;letter-spacing:-.5px;margin:0}.section-heading p{margin:0;color:var(--muted);font-size:14px}#answers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.answer-card{background:white;border:1px solid var(--line);border-top:4px solid var(--accent);padding:20px 17px;border-radius:8px;min-height:245px;display:flex;flex-direction:column}.answer-card .lens{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1.2px}.value{font-size:clamp(24px,2.6vw,37px);font-weight:750;letter-spacing:-1.5px;margin:15px 0 10px;font-variant-numeric:tabular-nums}.assumption{font-size:15px;font-weight:650;margin:0 0 14px;line-height:1.4}.calculation{margin:auto 0 0;color:var(--muted);font-size:13px;line-height:1.5}.takeaway{padding:14px 18px;background:#e2efeb;border-radius:6px;margin-top:15px;color:#27554a;font-size:14px}.table-wrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:8px;max-height:490px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px;text-align:left}th{position:sticky;top:0;background:#eaf0f1;color:#405960;font-weight:600;z-index:1}td,th{padding:12px 15px;border-bottom:1px solid #e5ebec}td.num{text-align:right;font-variant-numeric:tabular-nums}tbody tr:hover{background:#f3f9f7}.kind{font-size:12px;background:#edf3f3;padding:3px 6px;border-radius:4px}.footnote{font-size:13px;color:var(--muted);line-height:1.7}footer{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:30px;padding-top:16px;font-size:13px;color:var(--muted)}#no-match{padding:12px 16px;background:#fff0cf;border:1px solid #d9b563;border-radius:6px;margin-top:15px} @media(max-width:1050px){#answers{grid-template-columns:repeat(3,1fr)}}@media(max-width:640px){main{padding:26px 5%}.tag{display:none}#answers{grid-template-columns:1fr}.answer-card{min-height:190px}.section-heading{align-items:start;flex-direction:column}.input-line{flex-direction:column}footer{gap:15px}.value{font-size:34px}}
+</style>
+</head>
+<body>
+<header><div class="brand">Metric <b>Mirage</b> ◇</div><div class="tag">An assumption explorer</div></header>
+<main>
+<div class="eyebrow">Same company · Same data · Different truths</div>
+<h1>One question.<br><em>Five correct answers.</em></h1>
+<p class="intro">A number can be accurate and still answer the wrong question. Ask about Northstar Cloud, a fictional SaaS company, and see the assumptions hiding inside its metrics.</p>
+<section class="query-panel" aria-label="Ask a business question">
+<form id="query-form"><label for="query-input">What do you want to know?</label><div class="input-line"><input id="query-input" value="How much revenue did we make?" autocomplete="off" required><button id="ask-btn" type="submit">Explore answers</button></div></form>
+<div class="samples"><span>Try a topic</span><button class="sample-chip" data-topic="revenue" aria-pressed="true">Revenue</button><button class="sample-chip" data-topic="growth" aria-pressed="false">Growth</button><button class="sample-chip" data-topic="churn" aria-pressed="false">Churn</button><button class="sample-chip" data-topic="margin" aria-pressed="false">Margin</button><button class="sample-chip" data-topic="headcount" aria-pressed="false">Headcount</button></div>
+<p class="honesty">A keyword demo, not AI. Matches five topics and common aliases; it does not understand arbitrary language. All calculations run here, from the ledger below.</p>
+</section>
+<div id="no-match" role="status" hidden></div>
+<div class="section-heading"><h2 id="answer-title">Revenue, through five lenses</h2><p>Reporting snapshot · Q3 2026 · USD</p></div>
+<section id="answers" aria-live="polite" aria-label="Five metric definitions"></section>
+<noscript><p>JavaScript is required to calculate the five answers and display the ledger. Enable JavaScript to explore this demo.</p></noscript>
+<div class="takeaway"><strong>The useful next question:</strong> Which definition do we mean? Each answer is reproducible; none is a universal definition.</div>
+<div class="section-heading"><h2>The shared ledger</h2><p id="ledger-count">25 records · Sales, expenses & staffing</p></div>
+<div class="table-wrap" tabindex="0" aria-label="Scrollable company ledger"><table><thead><tr><th>ID / Record</th><th>Type</th><th>Department</th><th>Booked</th><th>Recognized / effective</th><th>Currency</th><th>Gross / cost</th><th>Discount</th><th>Deferred</th><th>Refund</th><th>Business</th><th>Q2 → Q3 recurring¹</th><th>People / FTE</th></tr></thead><tbody id="ledger-body"></tbody></table></div>
+<p class="footnote">Period: July 1–September 30, 2026. Prior quarter: April 1–June 30. Trailing year: October 1, 2025–September 30, 2026.<br>Fixed illustrative FX: EUR 1 = USD 1.10; GBP 1 = USD 1.25. Discounts and deferred amounts use each row’s currency. Refunds are separate negative adjustments, not canceled customers.<br>¹ Recurring balances are quarterly USD amounts, shown once per account. Staffing rows aggregate people by department and contract type; their effective dates determine quarter-end inclusion. “—” means not applicable.</p>
+<footer><span>Northstar Cloud · Fictional data, real arithmetic.</span><span>No accounts. No network. No single right definition.</span></footer>
+</main>
+<script>
+(()=>{
+'use strict';
+const ledger=[
+['S01','Atlas Enterprise','sale','Sales','2026-07-08','2026-08-01','USD',120000,12000,40000,false,'new',0,22000],
+['S02','Birch Studio','sale','Sales','2026-07-12','2026-07-12','USD',18000,1000,0,false,'renewal',14000,17000],
+['S03','Cedar Labs','sale','Sales','2026-08-03','2026-08-03','EUR',24000,2000,5000,false,'renewal',18000,19000],
+['S04','Delta Works','sale','Sales','2026-08-19','2026-10-01','GBP',16000,0,8000,false,'new',0,12000],
+['S05','Ember Health','sale','Sales','2026-09-01','2026-09-01','USD',31000,3000,2000,false,'renewal',25000,28000],
+['S06','Fern Systems','sale','Sales','2026-09-21','2026-09-21','USD',9000,500,0,false,'new',0,8500],
+['S07','Grove Media refund','sale','Sales','2026-08-28','2026-08-28','USD',4500,0,0,true,'renewal',0,0],
+['S08','Harbor Logistics','sale','Sales','2026-04-04','2026-04-04','USD',38000,2000,0,false,'renewal',36000,32000],
+['S09','Indigo Tools','sale','Sales','2026-05-09','2026-05-09','EUR',26000,1000,0,false,'new',27500,0],
+['S10','Juniper Design','sale','Sales','2026-06-16','2026-07-01','USD',22000,2000,4000,false,'renewal',20000,21000],
+['S11','Kite Analytics','sale','Sales','2026-06-30','2026-06-30','GBP',14000,500,0,false,'renewal',16875,14000],
+['S12','Lumen Retail','sale','Sales','2026-03-15','2026-03-15','USD',15000,750,0,false,'renewal',14250,0],
+['S13','Moss Ventures','sale','Sales','2025-11-19','2025-12-01','USD',19500,500,0,false,'new',19000,19500],
+['S14','Nova Research','sale','Sales','2026-01-20','2026-02-01','EUR',11000,0,0,false,'new',12100,12500],
+['S15','Orbit Partners','sale','Sales','2025-10-01','2025-10-01','USD',8000,250,0,false,'renewal',7750,8000],
+['C01','Cloud infrastructure','cost','Infrastructure','2026-09-30','2026-09-30','USD',21000,0,0,false,'direct',0,0],
+['C02','Customer support','cost','Support','2026-09-30','2026-09-30','USD',14500,0,0,false,'direct',0,0],
+['C03','Sales & marketing','cost','Sales','2026-09-30','2026-09-30','USD',27000,0,0,false,'operating',0,0],
+['C04','Product & administration','cost','Product','2026-09-30','2026-09-30','USD',38000,0,0,false,'operating',0,0],
+['H01','Engineering employees','staff','Engineering','2026-01-01','2026-01-01','USD',0,0,0,false,'employee',0,0,12,12],
+['H02','Commercial employees','staff','Sales','2026-01-01','2026-01-01','USD',0,0,0,false,'employee',0,0,7,6.5],
+['H03','Operations employees','staff','Operations','2026-02-01','2026-02-01','USD',0,0,0,false,'employee',0,0,4,3],
+['H04','Engineering contractors','staff','Engineering','2026-07-01','2026-07-01','USD',0,0,0,false,'contractor',0,0,5,3.5],
+['H05','Support contractors','staff','Support','2026-08-01','2026-08-01','USD',0,0,0,false,'contractor',0,0,3,2],
+['H06','October incoming hires','staff','Engineering','2026-09-25','2026-10-05','USD',0,0,0,false,'employee',0,0,2,2]
+].map(r=>Object.fromEntries(['id','label','type','department','booked','recognized','currency','gross','discount','deferred','refund','business','prior','current','people','fte'].map((k,i)=>[k,r[i]])));
+const fx={USD:1,EUR:1.1,GBP:1.25};
+const sum=(rows,fn)=>rows.reduce((total,r)=>total+fn(r),0);
+const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
+const percent=n=>n.toFixed(1)+'%';
+const count=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:1}).format(n);
+const q3=d=>d>='2026-07-01'&&d<='2026-09-30';
+const q2=d=>d>='2026-04-01'&&d<='2026-06-30';
+const net=r=>(r.gross-r.discount)*fx[r.currency]*(r.refund?-1:1);
+const recognized=r=>(r.gross-r.discount-r.deferred)*fx[r.currency]*(r.refund?-1:1);
+const sales=ledger.filter(r=>r.type==='sale');
+const booked=sales.filter(r=>q3(r.booked));
+const earned=sales.filter(r=>q3(r.recognized));
+const priorSales=sales.filter(r=>q2(r.booked));
+const accounts=sales.filter(r=>r.prior>0);
+const lost=accounts.filter(r=>r.current===0);
+const grossRevenue=sum(booked.filter(r=>!r.refund),r=>r.gross*fx[r.currency]);
+const netRevenue=sum(booked,net), earnedRevenue=sum(earned,recognized);
+const priorRevenue=sum(priorSales,net);
+const direct=sum(ledger.filter(r=>r.type==='cost'&&r.business==='direct'),r=>r.gross*fx[r.currency]);
+const allCosts=sum(ledger.filter(r=>r.type==='cost'),r=>r.gross*fx[r.currency]);
+const workforce=ledger.filter(r=>r.type==='staff'&&r.recognized<='2026-09-30');
+const employeeRows=workforce.filter(r=>r.business==='employee');
+const row=(label,value,detail)=>({label,value,detail});
+const growth=(a,b)=>(a/b-1)*100;
+const handlers={
+revenue:()=>[
+row('Gross bookings · Q3',money(grossRevenue),'Booked Jul–Sep; before discounts and refunds. All currencies converted to USD.'),
+row('Net bookings · Q3',money(netRevenue),'Gross bookings less discounts and refund adjustments; includes deferred service.'),
+row('Recognized revenue · Q3',money(earnedRevenue),'Recognized Jul–Sep; net of discounts, refunds, and deferred portions.'),
+row('Recognized revenue · trailing year',money(sum(sales.filter(r=>r.recognized>='2025-10-01'&&r.recognized<='2026-09-30'),recognized)),'Recognized Oct 2025–Sep 2026; same net recognition basis, longer window.'),
+row('Net bookings · excluding Atlas',money(sum(booked.filter(r=>r.id!=='S01'),net)),'Q3 net bookings with the large Atlas Enterprise deal removed.')],
+growth:()=>[
+row('Net bookings growth · QoQ',percent(growth(netRevenue,priorRevenue)),'Q3 net bookings compared with Q2 net bookings, including all deals.'),
+row('Gross bookings growth · QoQ',percent(growth(grossRevenue,sum(priorSales,r=>r.gross*fx[r.currency]))),'Before discounts and refunds, Q3 versus Q2.'),
+row('Bookings growth · excluding Atlas',percent(growth(sum(booked.filter(r=>r.id!=='S01'),net),priorRevenue)),'Remove the Q3 enterprise outlier; compare against all Q2 net bookings.'),
+row('Recurring revenue growth · all accounts',percent(growth(sum(sales,r=>r.current),sum(sales,r=>r.prior))),'End-of-quarter recurring balances; includes new accounts and cancellations.'),
+row('Recurring growth · existing cohort',percent(growth(sum(accounts,r=>r.current),sum(accounts,r=>r.prior))),'Only accounts with a positive Q2 balance; excludes all new business.')],
+churn:()=>[
+row('Customer churn · opening cohort',percent(lost.length/accounts.length*100),'Canceled accounts ÷ customers with a positive Q2 recurring balance.'),
+row('Revenue churn · cancellations only',percent(sum(lost,r=>r.prior)/sum(accounts,r=>r.prior)*100),'Lost recurring dollars from canceled customers ÷ opening recurring dollars.'),
+row('Gross revenue churn · includes contraction',percent(sum(accounts,r=>Math.max(0,r.prior-r.current))/sum(accounts,r=>r.prior)*100),'Cancellations plus account downgrades; expansion does not offset losses.'),
+row('Net revenue churn · expansion offsets',percent((sum(accounts,r=>r.prior)-sum(accounts,r=>r.current))/sum(accounts,r=>r.prior)*100),'Opening cohort revenue loss after expansions; new business excluded.'),
+row('Customer churn · all served customers',percent(lost.length/sales.filter(r=>r.prior>0||r.current>0).length*100),'Canceled customers ÷ all customers served across Q2 and Q3, including new ones.')],
+margin:()=>[
+row('Gross margin · recognized basis',percent((earnedRevenue-direct)/earnedRevenue*100),'Q3 recognized net revenue less infrastructure and support; divided by recognized revenue.'),
+row('Operating margin · recognized basis',percent((earnedRevenue-allCosts)/earnedRevenue*100),'Q3 recognized net revenue less all four cost rows; staffing costs already included.'),
+row('Contribution margin · infrastructure only',percent((earnedRevenue-sum(ledger.filter(r=>r.type==='cost'&&r.department==='Infrastructure'),r=>r.gross*fx[r.currency]))/earnedRevenue*100),'Recognized revenue less the infrastructure cost row only; support excluded.'),
+row('Gross margin · net bookings basis',percent((netRevenue-direct)/netRevenue*100),'Net bookings less direct costs; uses booked value, including deferred service.'),
+row('Operating margin · net bookings basis',percent((netRevenue-allCosts)/netRevenue*100),'Net bookings less all operating costs, divided by net bookings.')],
+headcount:()=>[
+row('Employees · quarter-end people',count(sum(employeeRows,r=>r.people)),'Active employees at Sep 30; part-time people count as one, contractors excluded.'),
+row('Workforce · including contractors',count(sum(workforce,r=>r.people)),'All active people at Sep 30, across both employment and contractor agreements.'),
+row('Employees · full-time equivalents',count(sum(employeeRows,r=>r.fte)),'Employee hours expressed as full-time equivalents; part-time hours are prorated.'),
+row('Workforce · full-time equivalents',count(sum(workforce,r=>r.fte)),'Employee and contractor FTE combined; counts capacity instead of individuals.'),
+row('Engineering · employees only',count(sum(employeeRows.filter(r=>r.department==='Engineering'),r=>r.people)),'Engineering employees active at Sep 30; excludes contractors and October hires.')]
+};
+const colors=['#14796b','#5482a2','#997246','#846ca0','#b66e63'];
+const answers=document.getElementById('answers');
+const input=document.getElementById('query-input');
+const notice=document.getElementById('no-match');
+const chips=[...document.querySelectorAll('.sample-chip')];
+function showTopic(topic){
+answers.innerHTML=handlers[topic]().map((item,i)=>`<article class="answer-card" style="--accent:${colors[i]}"><span class="lens">${['The topline','The adjustment','The boundary','The scope','The alternative'][i]}</span><div class="value">${item.value}</div><h3 class="assumption">${item.label}</h3><p class="calculation">${item.detail}</p></article>`).join('');
+document.getElementById('answer-title').textContent=topic[0].toUpperCase()+topic.slice(1)+', through five lenses';
+chips.forEach(chip=>chip.setAttribute('aria-pressed',String(chip.dataset.topic===topic)));
+notice.hidden=true;
+}
+const aliases=[['growth',/\b(growth|grow|growing|increase|qoq)\b/i],['churn',/\b(churn|retention|retain|cancellations?|canceled|cancelled)\b/i],['margin',/\b(margins?|profit|profitability)\b/i],['headcount',/\b(headcount|employees?|staff|staffing|workforce|people|fte)\b/i],['revenue',/\b(revenue|sales|bookings?|income)\b/i]];
+document.getElementById('query-form').addEventListener('submit',e=>{e.preventDefault();const match=aliases.find(([,regex])=>regex.test(input.value));if(match){showTopic(match[0]);}else{notice.textContent='No keyword match. Try revenue, growth, churn, margin, or headcount. Your previous answers remain below.';notice.hidden=false;}});
+chips.forEach(chip=>chip.addEventListener('click',()=>{input.value=chip.dataset.topic;showTopic(chip.dataset.topic);}));
+document.getElementById('ledger-body').innerHTML=ledger.map(r=>`<tr class="ledger-row"><td><span style="color:#667a80">${r.id}</span> ${r.label}</td><td><span class="kind">${r.type}</span></td><td>${r.department}</td><td>${r.booked}</td><td>${r.recognized}</td><td>${r.type==='staff'?'—':r.currency}</td><td class="num">${r.type==='staff'?'—':count(r.gross)}</td><td class="num">${r.type==='sale'?count(r.discount):'—'}</td><td class="num">${r.type==='sale'?count(r.deferred):'—'}</td><td>${r.refund?'Yes':'—'}</td><td>${r.business}</td><td class="num">${r.type==='sale'?count(r.prior)+' → '+count(r.current):'—'}</td><td class="num">${r.type==='staff'?count(r.people)+' / '+count(r.fte):'—'}</td></tr>`).join('');
+showTopic('revenue');
+})();
+</script>
+</body>
+</html>
